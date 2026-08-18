@@ -1,5 +1,6 @@
 // settings.js — carga y acceso a la configuración desde settings.json
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
 
 const DEFAULT_SETTINGS = {
@@ -44,13 +45,18 @@ const SETTINGS_DEFS = [
 ];
 
 const load = (filePath) => {
-  const settingsPath = path.join(path.dirname(filePath), "settings.json");
-  try {
-    const raw = fs.readFileSync(settingsPath, "utf-8");
-    return { ...DEFAULT_SETTINGS, ...JSON.parse(raw) };
-  } catch {
-    return { ...DEFAULT_SETTINGS };
-  }
+  const localPath = path.join(path.dirname(filePath), "settings.json");
+  const globalPath = path.join(os.homedir(), ".poe", "settings.json");
+
+  const tryLoad = (p) => {
+    try {
+      return { ...DEFAULT_SETTINGS, ...JSON.parse(fs.readFileSync(p, "utf-8")) };
+    } catch {
+      return null;
+    }
+  };
+
+  return tryLoad(localPath) || tryLoad(globalPath) || { ...DEFAULT_SETTINGS };
 };
 
 const save = (filePath, cfg) => {

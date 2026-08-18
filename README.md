@@ -74,7 +74,7 @@ To disable sound, set `"sound": false` in `settings.json`.
 
 ## Configuration
 
-Create a `settings.json` in the same folder as your file:
+Create a `settings.json` in the same folder as your file, or in `~/.poe/settings.json` for global settings. Local settings override global ones.
 
 ```json
 {
